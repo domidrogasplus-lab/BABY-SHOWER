@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Baby Shower de Guadalupe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --rosa-fuerte: #c71585;
+      --rosa-suave: #fce4ec;
+      --crema: #fffaf5;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      height: 100%;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--crema);
+      /* Imagen centrada, proporción original, sin deformar, sin repetir, sin cortar la parte superior */
+      background-image: url('guadalupe.jpeg');
+      background-repeat: no-repeat;
+      background-position: center center;
+      background-size: contain;
+      background-attachment: fixed;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Franja inferior transparente: solo abajo, para resaltar botones sin tapar el diseño */
+    .franja-inferior {
+      width: 100%;
+      padding: 20px 20px;
+      padding-bottom: max(20px, env(safe-area-inset-bottom));
+      background: linear-gradient(to top, rgba(255, 255, 255, 0.88) 0%, rgba(255, 250, 245, 0.75) 70%, transparent 100%);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.06);
+    }
+
+    .franja-inferior-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      max-width: 480px;
+      width: 100%;
+    }
+
+    .btn-franja {
+      flex: 0 1 auto;
+      min-width: 0;
+      padding: 12px 14px;
+      border-radius: 999px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      text-align: center;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .btn-confirmar {
+      background: linear-gradient(135deg, #c71585, #e91e8c);
+      color: #fff;
+      border: none;
+      box-shadow: 0 4px 16px rgba(199, 21, 133, 0.35);
+    }
+    .btn-confirmar:hover, .btn-confirmar:active {
+      transform: scale(1.03);
+      box-shadow: 0 6px 20px rgba(199, 21, 133, 0.45);
+    }
+
+    .btn-ubicacion {
+      background: #fff;
+      color: var(--rosa-fuerte);
+      border: 2px solid var(--rosa-fuerte);
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+    }
+    .btn-ubicacion:hover, .btn-ubicacion:active {
+      transform: scale(1.03);
+      background: var(--rosa-suave);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    }
+
+    .btn-franja .icono {
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .franja-te-esperamos {
+      flex-shrink: 0;
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(1rem, 4vw, 1.2rem);
+      font-weight: 600;
+      color: var(--rosa-fuerte);
+      text-align: center;
+      text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
+    }
+
+    /* Botón música: flotante arriba a la derecha */
+    .btn-musica {
+      position: fixed;
+      top: max(12px, env(safe-area-inset-top));
+      right: max(12px, env(safe-area-inset-right));
+      z-index: 10;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 2px solid var(--rosa-fuerte);
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--rosa-fuerte);
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 14px rgba(0, 0, 0, 0.1);
+      transition: transform 0.2s, background 0.2s, color 0.2s;
+    }
+    .btn-musica:hover {
+      transform: scale(1.06);
+      background: var(--rosa-fuerte);
+      color: #fff;
+    }
+    .btn-musica.activo {
+      background: var(--rosa-fuerte);
+      color: #fff;
+    }
+
+    .audio-oculto {
+      position: absolute;
+      width: 0;
+      height: 0;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    @media (max-width: 400px) {
+      .franja-inferior-inner {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .franja-te-esperamos {
+        order: -1;
+        width: 100%;
+        margin-bottom: 4px;
+      }
+      .btn-franja {
+        flex: 1 1 45%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="franja-inferior">
+    <div class="franja-inferior-inner">
+      <a href="https://wa.me/573005678861?text=¡Hola!%20Confirmo%20mi%20asistencia%20al%20Baby%20Shower%20de%20Guadalupe%20🌸" class="btn-franja btn-confirmar" target="_blank" rel="noopener">
+        <span class="icono">📅</span>
+        <span>CONFIRMAR ASISTENCIA</span>
+      </a>
+      <span class="franja-te-esperamos">TE ESPERAMOS</span>
+      <a href="https://www.google.com/maps/place/COMFANORTE/@7.87978,-72.5172237,14z/data=!4m10!1m2!2m1!1sCOMFANORTE!3m6!1s0x8e66458624836179:0xd95b4f8c785e5e3c!8m2!3d7.888645!4d-72.4995763!15sCgpDT01GQU5PUlRFWgwiCmNvbWZhbm9ydGWSARBjb3Jwb3JhdGVfb2ZmaWNlmgFEQ2k5RFFVbFJRVU52WkVOb2RIbGpSamx2VDJwR2FFNUlaSGxSVlRGNVRVWmFVVk15TlV4YWJWSnVXbTEwZW1SdVl4QULgAQD6AQQIABAg!16s%2Fg%2F11hs4f3f_n?entry=ttu" class="btn-franja btn-ubicacion" target="_blank" rel="noopener">
+        <span class="icono">📍</span>
+        <span>UBICACIÓN</span>
+      </a>
+    </div>
+  </div>
+
+  <audio id="audioFondo" class="audio-oculto" loop preload="metadata">
+    <source src="CAMILO%20Y%20EVALUNA.mp3" type="audio/mpeg">
+  </audio>
+  <button type="button" class="btn-musica" id="btnMusica" title="Reproducir / Pausar música" aria-label="Música">🎵</button>
+
+  <script>
+    (function () {
+      var audio = document.getElementById('audioFondo');
+      var btnMusica = document.getElementById('btnMusica');
+
+      // La música solo se activa al presionar el botón (no automático, compatible con móviles)
+      btnMusica.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (audio.paused) {
+          audio.play().then(function () {
+            btnMusica.classList.add('activo');
+          }).catch(function () {});
+        } else {
+          audio.pause();
+          btnMusica.classList.remove('activo');
+        }
+      });
+      // Soporte táctil en móviles
+      btnMusica.addEventListener('touchend', function (e) {
+        e.preventDefault();
+        if (audio.paused) {
+          audio.play().then(function () {
+            btnMusica.classList.add('activo');
+          }).catch(function () {});
+        } else {
+          audio.pause();
+          btnMusica.classList.remove('activo');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
